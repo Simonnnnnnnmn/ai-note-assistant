@@ -4,3 +4,4 @@ notes-backend/__pycache__/main.cpython-312.pyc
 *.db
 notes-backend/__pycache__/
 notes-backend/.env
+.DS_Store

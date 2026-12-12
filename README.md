@@ -81,7 +81,7 @@ Open `http://localhost:5173`. The backend currently allows requests from this de
 
 ```text
 notes/                 React frontend
-  src/                 Components, styles, and imported assets
+  src/                 Components and styles
   public/              Static assets
 notes-backend/         FastAPI application and SQLite database
   main.py              API endpoints and database initialization

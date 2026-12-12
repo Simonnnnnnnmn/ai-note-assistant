@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-`notes/` contains the React and Vite frontend. UI components live in `notes/src/` alongside `App.css` and `index.css`; imported images are in `src/assets/`, and static files are in `public/`. `notes-backend/` contains the FastAPI application (`main.py`), note operations (`note_service.py`), assistant logic (`agent.py`), and model configuration (`llm.py`). SQLite stores notes and chat history in `notes.db`.
+`notes/` contains the React and Vite frontend. UI components live in `notes/src/` alongside `App.css` and `index.css`; static files are in `public/`. `notes-backend/` contains the FastAPI application (`main.py`), note operations (`note_service.py`), assistant logic (`agent.py`), and model configuration (`llm.py`). SQLite stores notes and chat history in `notes.db`.
 
 ## Build, Test, and Development Commands
 
