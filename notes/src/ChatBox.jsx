@@ -66,7 +66,7 @@ function ChatBox({onNotesChanged}) {
             value={txt}
             onChange={event => setTxt(event.target.value)}
             placeholder="Enter something here"/>
-            <button type="submit">Submit</button>
+            <button type="submit" disabled={loading}>Submit</button>
         </form>
     </div>;
 
