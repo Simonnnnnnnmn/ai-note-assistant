@@ -1,12 +1,13 @@
 from dotenv import load_dotenv
 from openai import OpenAI
-from note_service import search_note, add_note, delete_notes
+# from note_service import search_note, add_note, delete_notes
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from contextlib import closing
 import sqlite3
 import json
 import os
 from llm import send_messages
+from tool import TOOL_CALL_MAP, TOOL_SCHEMA_MAP, tools
 
 SYSTEM_PROMPT = (
     "You are an AI notes assistant. "
@@ -22,81 +23,50 @@ SYSTEM_PROMPT = (
 
 load_dotenv()
 
-TOOL_CALL_MAP = {
-    "add_note": add_note,
-    "delete_notes": delete_notes,
-    "search_note": search_note
-}
+# TOOL_CALL_MAP = {
+#     "add_note": add_note,
+#     "delete_notes": delete_notes,
+#     "search_note": search_note
+# }
 
-class SearchNoteArgs(BaseModel):
-    model_config = ConfigDict(
-        strict=True,
-        str_strip_whitespace=True,
-        extra="forbid"
-    )
+# class SearchNoteArgs(BaseModel):  
+#     model_config = ConfigDict(
+#         strict=True,
+#         str_strip_whitespace=True,
+#         extra="forbid"
+#     )
 
-    keyword: str = Field(
-        max_length=50,
-        min_length=1
-    )
+#     keyword: str = Field(
+#         max_length=50,
+#         min_length=1
+#     )
 
-class AddNotesArgs(BaseModel):
-    model_config = ConfigDict(
-        strict=True,
-        extra="forbid"
-    )
+# class AddNotesArgs(BaseModel):
+#     model_config = ConfigDict(
+#         strict=True,
+#         extra="forbid"
+#     )
 
-    content: str = Field(
-        max_length=5000,
-        min_length=1
-    )
+#     content: str = Field(
+#         max_length=5000,
+#         min_length=1
+#     )
 
-class DeleteNotesArgs(BaseModel):
-    model_config = ConfigDict(
-        strict=True,
-        extra="forbid",
-        str_strip_whitespace=True
-    )
+# class DeleteNotesArgs(BaseModel):
+#     model_config = ConfigDict(
+#         strict=True,
+#         extra="forbid",
+#         str_strip_whitespace=True
+#     )
 
-    id: int
+#     id: int
 
-TOOL_SCHEMA_MAP = {
-    "add_note": AddNotesArgs,
-    "delete_notes": DeleteNotesArgs,
-    "search_note": SearchNoteArgs
+# TOOL_SCHEMA_MAP = {
+#     "add_note": AddNotesArgs,
+#     "delete_notes": DeleteNotesArgs,
+#     "search_note": SearchNoteArgs
 
-}
-
-tools = [
-    {
-        "type": "function",
-        "function": {
-            "name": "search_note",
-            "description": "Search notes that contains the specified keyword. This is keyword search not semantic search",
-            "parameters": SearchNoteArgs.model_json_schema()
-        },
-    },
-    {
-       "type": "function",
-        "function": {
-            "name": "add_note",
-            "description": "Add a note to the backend notes database with the specified content",
-            "parameters": AddNotesArgs.model_json_schema()
-        }, 
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "delete_notes",
-            "description": (
-    "Delete an existing note from the database by its ID. "
-    "Only use this tool when the user requests deletion."
-),
-            "parameters": DeleteNotesArgs.model_json_schema()
-        }, 
-    }
-]
-
+# }
 
 MAX_ROUND = 10
 
