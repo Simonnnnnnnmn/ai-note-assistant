@@ -1,10 +1,30 @@
-from note_service import search_note, add_note, delete_notes
+from note_service import keyword_search, add_note, delete_notes
+from rag.vector_store import search_embedding
 from tavily import TavilyClient
 from dotenv import load_dotenv
 import os
 from pydantic import BaseModel, ConfigDict, Field
 
 load_dotenv()
+
+def semantic_search(query: str, top_k: int):
+    results = search_embedding(query, top_k)
+
+    if not results:
+        return "NO RESULTS FOUND"
+
+    documents = results["documents"][0]
+    metadatas = results["metadatas"][0]
+
+    result = []
+
+    for document, metadata in zip(documents, metadatas):
+        result.append({
+            "content": document,
+            "source": metadata["source"]
+        })
+
+    return result
 
 def web_search(query: str, max_results: int = 5):
     client = TavilyClient(os.environ["TAVILY_API_KEY"])
@@ -20,11 +40,12 @@ def web_search(query: str, max_results: int = 5):
 TOOL_CALL_MAP = {
     "add_note": add_note,
     "delete_notes": delete_notes,
-    "search_note": search_note,
-    "web_search": web_search
+    "keyword_search": keyword_search,
+    "web_search": web_search,
+    "semantic_search": semantic_search
 }
 
-class SearchNoteArgs(BaseModel):  
+class KeywordSearchArgs(BaseModel):  
     model_config = ConfigDict(
         strict=True,
         str_strip_whitespace=True,
@@ -71,11 +92,30 @@ class SearchWebsiteArgs(BaseModel):
         ge=1
     )
 
+
+class SemanticSearchArgs(BaseModel):
+    model_config = ConfigDict(
+        strict=True,
+        extra="forbid"
+    )
+
+    query: str = Field(
+        min_length = 1,
+        max_length = 500
+    )
+
+    top_k: int = Field(
+        default=5,
+        ge=1,
+        le=10
+    )
+
 TOOL_SCHEMA_MAP = {
     "add_note": AddNotesArgs,
     "delete_notes": DeleteNotesArgs,
-    "search_note": SearchNoteArgs,
-    "web_search": SearchWebsiteArgs
+    "keyword_search": KeywordSearchArgs,
+    "web_search": SearchWebsiteArgs,
+    "semantic_search": SemanticSearchArgs
 }
 
 
@@ -83,9 +123,9 @@ tools = [
     {
         "type": "function",
         "function": {
-            "name": "search_note",
+            "name": "keyword_search",
             "description": "Search notes that contains the specified keyword. This is keyword search not semantic search",
-            "parameters": SearchNoteArgs.model_json_schema()
+            "parameters": KeywordSearchArgs.model_json_schema()
         },
     },
     {
@@ -107,7 +147,7 @@ tools = [
             "parameters": DeleteNotesArgs.model_json_schema()
         }, 
     },
-        {
+    {
         "type": "function",
         "function": {
             "name": "web_search",
@@ -116,6 +156,19 @@ tools = [
 "in the internet or you think it would be helpful to first do some web search to make your response more accurate\n"
 "Do not use this tool when you can answer the user's question using your internal knowledge"
 "this function will returns a list of search results, each containing the content and other meta data about the search result"
+        ,
+            "parameters": SearchWebsiteArgs.model_json_schema(),
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "semantic_search",
+            "description": "Perform a semantic search on all the stored notes\n"
+"Use this tool when the user is asking about the notes in general but do not explicitly instruct you to search a keyword\n"
+"Do not use this tool when the user is explicitly instructing you to search for a keyword\n"
+"this function will returns a list of search results, each containing the content of the research result and the source"
+"which note did the search result comes from"
         ,
             "parameters": SearchWebsiteArgs.model_json_schema(),
         },

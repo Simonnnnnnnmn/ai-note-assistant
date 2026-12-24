@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
 from openai import OpenAI
-# from note_service import search_note, add_note, delete_notes
+# from note_service import keyword_search, add_note, delete_notes
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from contextlib import closing
 import sqlite3
@@ -26,10 +26,10 @@ load_dotenv()
 # TOOL_CALL_MAP = {
 #     "add_note": add_note,
 #     "delete_notes": delete_notes,
-#     "search_note": search_note
+#     "keyword_search": keyword_search
 # }
 
-# class SearchNoteArgs(BaseModel):  
+# class KeywordSearchArgs(BaseModel):  
 #     model_config = ConfigDict(
 #         strict=True,
 #         str_strip_whitespace=True,
@@ -64,7 +64,7 @@ load_dotenv()
 # TOOL_SCHEMA_MAP = {
 #     "add_note": AddNotesArgs,
 #     "delete_notes": DeleteNotesArgs,
-#     "search_note": SearchNoteArgs
+#     "keyword_search": KeywordSearchArgs
 
 # }
 
@@ -185,7 +185,7 @@ def chat(user_input: str):
         # )
 
         response = send_messages(msg=messages, tools=tools)
-        # messages.append(response.choices[0].message)
+        messages.append(response.choices[0].message)
         content = response.choices[0].message.content
         tool_calls = response.choices[0].message.tool_calls
         if tool_calls is None:
@@ -200,4 +200,3 @@ def chat(user_input: str):
             })
 
     return "execution limit exceeded"
-

@@ -4,10 +4,11 @@ from pydantic import BaseModel
 from openai import OpenAI
 from agent import chat
 import os
+from rag.vector_store import delete_note_chroma, index_note
 from llm import send_messages
 from contextlib import closing
 import sqlite3
-from note_service import add_note, delete_notes, search_note
+from note_service import add_note, delete_notes, keyword_search
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -79,6 +80,7 @@ def clear_notes():
 @app.delete('/notes/{id}')
 def delete_note(id:int):
     delete_notes(id)
+    delete_note_chroma(id)
     return {"message": f"Delete note {id} successfully"}
 
 @app.post("/notes/summary")

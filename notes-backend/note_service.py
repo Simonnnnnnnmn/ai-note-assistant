@@ -4,7 +4,7 @@ from contextlib import closing
 
 DB_PATH = Path(__file__).parent / "notes.db"
 
-def search_note(keyword: str):
+def keyword_search(keyword: str):
     with closing(sqlite3.connect(DB_PATH)) as conn:
         conn.row_factory = sqlite3.Row
 
