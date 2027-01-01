@@ -4,6 +4,8 @@ import Sidebar from "./Sidebar";
 import { getMockConversations } from "../mock";
 import "./Assistant.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Assistant() {
     const [displaySidebar, setDisplaySidebar] = useState(true);
     const [messages, setMessages] = useState([]);
@@ -11,7 +13,24 @@ function Assistant() {
     const [activeConversationID, setActiveConversationID] = useState(null);
 
     useEffect(() => {
-        getMockConversations().then(setConversations);
+        async function retrieveConversations(){
+            try {
+                const response = await fetch(`${API_URL}/conversations`);
+                
+               
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                setConversations(result)
+            }
+           catch (err) {
+            alert(err.message)
+           }
+        }
+
+        retrieveConversations();
     }, []);
 
     return (

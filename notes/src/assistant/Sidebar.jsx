@@ -1,6 +1,7 @@
 import "./Sidebar.css"
 import { getMockMessages } from "../mock";
 
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Sidebar({conversations,
             onSelect, onUpdateMsg,
@@ -8,8 +9,20 @@ function Sidebar({conversations,
     
     async function updateCurrentConversation(id) {
         onSelect(id);
-        const data = await getMockMessages(id);
-        onUpdateMsg(data);
+        try {
+            const response = await fetch(`${API_URL}/messages/${id}`);
+            
+           
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            
+            const result = await response.json();
+            onUpdateMsg(result);
+        }
+       catch (err) {
+        alert(err.message)
+       }
     }
 
     return (

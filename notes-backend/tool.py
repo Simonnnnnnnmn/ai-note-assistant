@@ -1,4 +1,4 @@
-from note_service import keyword_search, add_note, delete_notes
+from database import keyword_search, add_note, delete_notes
 from rag.vector_store import search_embedding
 from tavily import TavilyClient
 from dotenv import load_dotenv
