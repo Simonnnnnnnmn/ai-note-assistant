@@ -1,3 +1,4 @@
+import "./NoteInput.css";
 
 
 function NoteInput({handleSubmit, text, setText}) {

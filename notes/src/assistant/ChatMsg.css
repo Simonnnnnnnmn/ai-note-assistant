@@ -1,0 +1,14 @@
+.chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.user {
+    align-self: flex-end;
+    max-width: 50%;
+}
+.assistant {
+    align-self: flex-start;
+    max-width: 50%;
+}

@@ -1,3 +1,4 @@
+import "./NoteDetail.css";
 import NoteCard from "./NoteCard"
 
 function NoteDetail({note, onBack}) {

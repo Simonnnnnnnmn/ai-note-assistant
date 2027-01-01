@@ -1,0 +1,74 @@
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.NoteDisplay {
+  display: flex;
+  flex-direction: column;
+}
+
+.note {
+  min-width: 0;
+  border: 1px solid #e6e8df;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 6px 20px rgba(45, 62, 46, 0.04);
+}
+
+/* The preview itself is the open-note control. */
+.NoteDisplay .note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 190px;
+  padding: 24px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.NoteDisplay .note:hover {
+  border-color: #cbdacb;
+  box-shadow: 0 10px 26px rgba(45, 62, 46, 0.08);
+  transform: translateY(-2px);
+}
+
+.NoteDisplay .note > button:first-child {
+  flex: 1;
+  align-self: stretch;
+  padding: 0 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #27352e;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.NoteDisplay .note > button:first-child:hover {
+  background: transparent;
+  color: #354f3d;
+}
+
+.NoteDisplay .note > button:last-child {
+  padding: 7px 14px;
+  color: #78847a;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 760px) {
+  .notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+  .notes {
+      grid-template-columns: 1fr;
+    }
+}

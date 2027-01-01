@@ -1,0 +1,60 @@
+.app {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: min(100% - 48px, 1100px);
+  margin: 0 auto;
+  padding: 64px 0 88px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.header button,
+.note button {
+  border: 1px solid #d4ddd4;
+  border-radius: 999px;
+  background: transparent;
+  color: #586a5c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.header button {
+  padding: 10px 19px;
+}
+
+.header button:hover,
+.note button:hover {
+  background: #e7eee7;
+  border-color: #b8cabb;
+  color: #273e30;
+}
+
+@media (max-width: 760px) {
+  .app {
+      padding-top: 40px;
+    }
+}
+
+@media (max-width: 500px) {
+  .app {
+      width: min(100% - 32px, 1100px);
+      padding-top: 32px;
+    }
+}

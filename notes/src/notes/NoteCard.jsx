@@ -9,15 +9,20 @@ function NoteCard({content}) {
 
   async function handleSumarize() {
     setLoading(true);
-    const response = await fetch(`${API_URL}/notes/summary`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ content })})
-    const data = await response.json();
-    updateSummary(data.content);
-    setLoading(false);
+    try {
+      const response = await fetch(`${API_URL}/notes/summary`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content }),
+      });
+      if (!response.ok) throw new Error("Unable to summarize note");
+      const data = await response.json();
+      updateSummary(data.content);
+    } catch {
+      alert("Unable to summarize note");
+    } finally {
+      setLoading(false);
+    }
   }
 
   

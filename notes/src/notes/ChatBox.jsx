@@ -1,3 +1,4 @@
+import "./ChatBox.css";
 import { useState } from "react"
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -25,6 +26,7 @@ function ChatBox({onNotesChanged}) {
                             body: JSON.stringify({message: txt}),
                         });
 
+            if (!response.ok) throw new Error("Unable to send message");
             const data = await response.json();
 
             updateMessages(prev => [...prev, {
@@ -52,7 +54,7 @@ function ChatBox({onNotesChanged}) {
         <div className="chat-messages">
         {
             messages.map((message) => {
-                return <div key={message.index}
+                return <div key={message.id}
                             className={`message-${message.category}`}>
                     {message.content}
                 </div>

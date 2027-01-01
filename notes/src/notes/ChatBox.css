@@ -1,0 +1,134 @@
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(370px, calc(100vw - 32px));
+  height: min(500px, calc(100dvh - 130px));
+  border: 1px solid #dce5da;
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 20px 60px rgba(39, 53, 46, 0.18), 0 4px 12px rgba(39, 53, 46, 0.06);
+}
+
+.chat-header {
+  margin: 0;
+  padding: 22px 24px 20px;
+  background: #354f3d;
+  color: #fffefa;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.chat-header::after {
+  content: "Here to help with your notes";
+  display: block;
+  margin-top: 5px;
+  color: #d2dfd3;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chat-messages:empty::before {
+  content: "Ask me anything about your notes.";
+  margin: auto;
+  color: #829286;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.message-user,
+.message-ai {
+  max-width: 85%;
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message-user {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+  background: #354f3d;
+  color: #fffefa;
+}
+
+.message-ai {
+  align-self: flex-start;
+  border: 1px solid #e2eae0;
+  border-radius: 16px 16px 16px 4px;
+  background: #f1f6ef;
+  color: #354f3d;
+}
+
+.chat-window > div:not(.chat-messages) {
+  padding: 0 22px 10px;
+  color: #829286;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.ai-input {
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+  border-top: 1px solid #e7ece4;
+  background: #fffefa;
+}
+
+.ai-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #dce5da;
+  border-radius: 12px;
+  background: #f8faf6;
+  color: #27352e;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.ai-input input::placeholder {
+  color: #92a095;
+}
+
+.ai-input input:focus-visible {
+  outline: 3px solid #97b8a2;
+  outline-offset: 2px;
+}
+
+.ai-input button {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #354f3d;
+  color: #fffefa;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+
+.ai-input button:hover {
+  background: #263e2e;
+}
+
+@media (max-width: 500px) {
+  .chat-window {
+      height: min(500px, calc(100dvh - 104px));
+    }
+}

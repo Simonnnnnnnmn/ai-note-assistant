@@ -1,3 +1,4 @@
+import "./ChatWidget.css";
 import { useState } from "react";
 import { X, MessagesSquare } from 'lucide-react';
 import ChatBox from "./ChatBox";

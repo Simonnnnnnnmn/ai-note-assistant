@@ -1,8 +1,9 @@
+import "./NoteDisplay.css";
 import NoteCard from "./NoteCard";
 
 function NoteDisplay({notes, onDeleteNote, onOpenNote}) {
     return (
-        <>
+        <div className="notes">
         {
             notes.map((note) => {
                 return (<article className="note" key={note.id}>
@@ -14,7 +15,7 @@ function NoteDisplay({notes, onDeleteNote, onOpenNote}) {
             )})
             
         }
-        </>
+        </div>
     )
 }
 

@@ -1,0 +1,37 @@
+.widget {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.widget-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #354f3d;
+  border-radius: 50%;
+  background: #354f3d;
+  color: #fffefa;
+  box-shadow: 0 8px 24px rgba(39, 62, 48, 0.25);
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.widget-btn:hover {
+  background: #263e2e;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(39, 62, 48, 0.3);
+}
+
+@media (max-width: 500px) {
+  .widget {
+      right: 16px;
+      bottom: 16px;
+    }
+}

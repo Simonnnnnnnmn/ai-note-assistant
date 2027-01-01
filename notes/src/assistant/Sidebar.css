@@ -1,0 +1,17 @@
+.Sidebar {
+  display: flex;
+  flex: 0 0 270px;
+  flex-direction: column;
+  min-height: 0;
+  padding: 24px 16px;
+  border-right: 1px solid #dce5da;
+  background: #f1f4ed;
+}
+.Sidebar > div:first-child button { width: 100%; padding: 12px 14px; border: 1px solid #cbdacb; border-radius: 12px; background: #fffefa; color: #354f3d; font-weight: 600; text-align: left; }
+.conversations { display: flex; flex: 1; flex-direction: column; gap: 4px; min-height: 0; margin-top: 20px; overflow-y: auto; }
+.conversations button { padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: #586a5c; line-height: 1.4; overflow-wrap: anywhere; text-align: left; }
+.Sidebar button:hover { background: #e2ebe0; color: #273e30; }
+@media (max-width: 600px) {
+  .Sidebar { flex-basis: 38%; min-width: 120px; padding: 16px 8px; }
+  .Sidebar button { font-size: 0.8rem; }
+}

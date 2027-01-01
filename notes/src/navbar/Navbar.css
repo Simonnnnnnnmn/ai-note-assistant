@@ -1,0 +1,35 @@
+.navBar {
+  display: flex;
+  margin-top: 5px;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+}
+
+.navBar button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+    color: #354f3d;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.navBar button:hover {
+    background-color: #e2e8df;
+}
+
+.navBar button.active {
+    background-color: #354f3d;
+    color: white;
+}
